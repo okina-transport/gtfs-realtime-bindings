@@ -210,6 +210,13 @@ message TripUpdate {
     optional StopTimeEvent arrival = 2;
     optional StopTimeEvent departure = 3;
 
+    // Expected occupancy after departure from the given stop.
+    // Should be provided only for future stops.
+    // In order to provide departure_occupancy_status without either arrival or
+    // departure StopTimeEvents, ScheduleRelationship should be set to NO_DATA.
+    // NOTE: This field is still experimental, and subject to change. It may be formally adopted in the future.
+    optional VehiclePosition.OccupancyStatus departure_occupancy_status = 7;
+
     // The relation between this StopTime and the static schedule.
     enum ScheduleRelationship {
       // The vehicle is proceeding in accordance with its static schedule of

@@ -5333,6 +5333,17 @@ public final class GtfsRealtime {
       com.google.transit.realtime.GtfsRealtime.TripUpdate.StopTimeEventOrBuilder getDepartureOrBuilder();
 
       /**
+       * <code>optional .transit_realtime.VehiclePosition.OccupancyStatus departure_occupancy_status = 7;</code>
+       * @return Whether the departureOccupancyStatus field is set.
+       */
+      boolean hasDepartureOccupancyStatus();
+      /**
+       * <code>optional .transit_realtime.VehiclePosition.OccupancyStatus departure_occupancy_status = 7;</code>
+       * @return The departureOccupancyStatus.
+       */
+      com.google.transit.realtime.GtfsRealtime.VehiclePosition.OccupancyStatus getDepartureOccupancyStatus();
+
+      /**
        * <code>optional .transit_realtime.TripUpdate.StopTimeUpdate.ScheduleRelationship schedule_relationship = 5 [default = SCHEDULED];</code>
        * @return Whether the scheduleRelationship field is set.
        */
@@ -5394,6 +5405,7 @@ public final class GtfsRealtime {
       }
       private StopTimeUpdate() {
         stopId_ = "";
+        departureOccupancyStatus_ = 0;
         scheduleRelationship_ = 0;
       }
 
@@ -6573,6 +6585,40 @@ public final class GtfsRealtime {
         return departure_ == null ? com.google.transit.realtime.GtfsRealtime.TripUpdate.StopTimeEvent.getDefaultInstance() : departure_;
       }
 
+      public static final int DEPARTURE_OCCUPANCY_STATUS_FIELD_NUMBER = 7;
+      private int departureOccupancyStatus_ = 0;
+      /**
+       * <pre>
+       * Expected occupancy after departure from the given stop.
+       * Should be provided only for future stops.
+       * In order to provide departure_occupancy_status without either arrival or
+       * departure StopTimeEvents, ScheduleRelationship should be set to NO_DATA.
+       * NOTE: This field is still experimental, and subject to change. It may be formally adopted in the future.
+       * </pre>
+       *
+       * <code>optional .transit_realtime.VehiclePosition.OccupancyStatus departure_occupancy_status = 7;</code>
+       * @return Whether the departureOccupancyStatus field is set.
+       */
+      @java.lang.Override public boolean hasDepartureOccupancyStatus() {
+        return ((bitField0_ & 0x00000010) != 0);
+      }
+      /**
+       * <pre>
+       * Expected occupancy after departure from the given stop.
+       * Should be provided only for future stops.
+       * In order to provide departure_occupancy_status without either arrival or
+       * departure StopTimeEvents, ScheduleRelationship should be set to NO_DATA.
+       * NOTE: This field is still experimental, and subject to change. It may be formally adopted in the future.
+       * </pre>
+       *
+       * <code>optional .transit_realtime.VehiclePosition.OccupancyStatus departure_occupancy_status = 7;</code>
+       * @return The departureOccupancyStatus.
+       */
+      @java.lang.Override public com.google.transit.realtime.GtfsRealtime.VehiclePosition.OccupancyStatus getDepartureOccupancyStatus() {
+        com.google.transit.realtime.GtfsRealtime.VehiclePosition.OccupancyStatus result = com.google.transit.realtime.GtfsRealtime.VehiclePosition.OccupancyStatus.forNumber(departureOccupancyStatus_);
+        return result == null ? com.google.transit.realtime.GtfsRealtime.VehiclePosition.OccupancyStatus.EMPTY : result;
+      }
+
       public static final int SCHEDULE_RELATIONSHIP_FIELD_NUMBER = 5;
       private int scheduleRelationship_ = 0;
       /**
@@ -6580,7 +6626,7 @@ public final class GtfsRealtime {
        * @return Whether the scheduleRelationship field is set.
        */
       @java.lang.Override public boolean hasScheduleRelationship() {
-        return ((bitField0_ & 0x00000010) != 0);
+        return ((bitField0_ & 0x00000020) != 0);
       }
       /**
        * <code>optional .transit_realtime.TripUpdate.StopTimeUpdate.ScheduleRelationship schedule_relationship = 5 [default = SCHEDULED];</code>
@@ -6604,7 +6650,7 @@ public final class GtfsRealtime {
        */
       @java.lang.Override
       public boolean hasStopTimeProperties() {
-        return ((bitField0_ & 0x00000020) != 0);
+        return ((bitField0_ & 0x00000040) != 0);
       }
       /**
        * <pre>
@@ -6683,11 +6729,14 @@ public final class GtfsRealtime {
         if (((bitField0_ & 0x00000002) != 0)) {
           com.google.protobuf.GeneratedMessageV3.writeString(output, 4, stopId_);
         }
-        if (((bitField0_ & 0x00000010) != 0)) {
+        if (((bitField0_ & 0x00000020) != 0)) {
           output.writeEnum(5, scheduleRelationship_);
         }
-        if (((bitField0_ & 0x00000020) != 0)) {
+        if (((bitField0_ & 0x00000040) != 0)) {
           output.writeMessage(6, getStopTimeProperties());
+        }
+        if (((bitField0_ & 0x00000010) != 0)) {
+          output.writeEnum(7, departureOccupancyStatus_);
         }
         extensionWriter.writeUntil(2000, output);
         extensionWriter.writeUntil(10000, output);
@@ -6715,13 +6764,17 @@ public final class GtfsRealtime {
         if (((bitField0_ & 0x00000002) != 0)) {
           size += com.google.protobuf.GeneratedMessageV3.computeStringSize(4, stopId_);
         }
-        if (((bitField0_ & 0x00000010) != 0)) {
+        if (((bitField0_ & 0x00000020) != 0)) {
           size += com.google.protobuf.CodedOutputStream
             .computeEnumSize(5, scheduleRelationship_);
         }
-        if (((bitField0_ & 0x00000020) != 0)) {
+        if (((bitField0_ & 0x00000040) != 0)) {
           size += com.google.protobuf.CodedOutputStream
             .computeMessageSize(6, getStopTimeProperties());
+        }
+        if (((bitField0_ & 0x00000010) != 0)) {
+          size += com.google.protobuf.CodedOutputStream
+            .computeEnumSize(7, departureOccupancyStatus_);
         }
         size += extensionsSerializedSize();
         size += getUnknownFields().getSerializedSize();
@@ -6758,6 +6811,10 @@ public final class GtfsRealtime {
         if (hasDeparture()) {
           if (!getDeparture()
               .equals(other.getDeparture())) return false;
+        }
+        if (hasDepartureOccupancyStatus() != other.hasDepartureOccupancyStatus()) return false;
+        if (hasDepartureOccupancyStatus()) {
+          if (departureOccupancyStatus_ != other.departureOccupancyStatus_) return false;
         }
         if (hasScheduleRelationship() != other.hasScheduleRelationship()) return false;
         if (hasScheduleRelationship()) {
@@ -6796,6 +6853,10 @@ public final class GtfsRealtime {
         if (hasDeparture()) {
           hash = (37 * hash) + DEPARTURE_FIELD_NUMBER;
           hash = (53 * hash) + getDeparture().hashCode();
+        }
+        if (hasDepartureOccupancyStatus()) {
+          hash = (37 * hash) + DEPARTURE_OCCUPANCY_STATUS_FIELD_NUMBER;
+          hash = (53 * hash) + departureOccupancyStatus_;
         }
         if (hasScheduleRelationship()) {
           hash = (37 * hash) + SCHEDULE_RELATIONSHIP_FIELD_NUMBER;
@@ -6962,6 +7023,7 @@ public final class GtfsRealtime {
             departureBuilder_.dispose();
             departureBuilder_ = null;
           }
+          departureOccupancyStatus_ = 0;
           scheduleRelationship_ = 0;
           stopTimeProperties_ = null;
           if (stopTimePropertiesBuilder_ != null) {
@@ -7023,14 +7085,18 @@ public final class GtfsRealtime {
             to_bitField0_ |= 0x00000008;
           }
           if (((from_bitField0_ & 0x00000010) != 0)) {
-            result.scheduleRelationship_ = scheduleRelationship_;
+            result.departureOccupancyStatus_ = departureOccupancyStatus_;
             to_bitField0_ |= 0x00000010;
           }
           if (((from_bitField0_ & 0x00000020) != 0)) {
+            result.scheduleRelationship_ = scheduleRelationship_;
+            to_bitField0_ |= 0x00000020;
+          }
+          if (((from_bitField0_ & 0x00000040) != 0)) {
             result.stopTimeProperties_ = stopTimePropertiesBuilder_ == null
                 ? stopTimeProperties_
                 : stopTimePropertiesBuilder_.build();
-            to_bitField0_ |= 0x00000020;
+            to_bitField0_ |= 0x00000040;
           }
           result.bitField0_ |= to_bitField0_;
         }
@@ -7115,6 +7181,9 @@ public final class GtfsRealtime {
           if (other.hasDeparture()) {
             mergeDeparture(other.getDeparture());
           }
+          if (other.hasDepartureOccupancyStatus()) {
+            setDepartureOccupancyStatus(other.getDepartureOccupancyStatus());
+          }
           if (other.hasScheduleRelationship()) {
             setScheduleRelationship(other.getScheduleRelationship());
           }
@@ -7198,7 +7267,7 @@ public final class GtfsRealtime {
                     mergeUnknownVarintField(5, tmpRaw);
                   } else {
                     scheduleRelationship_ = tmpRaw;
-                    bitField0_ |= 0x00000010;
+                    bitField0_ |= 0x00000020;
                   }
                   break;
                 } // case 40
@@ -7206,9 +7275,21 @@ public final class GtfsRealtime {
                   input.readMessage(
                       getStopTimePropertiesFieldBuilder().getBuilder(),
                       extensionRegistry);
-                  bitField0_ |= 0x00000020;
+                  bitField0_ |= 0x00000040;
                   break;
                 } // case 50
+                case 56: {
+                  int tmpRaw = input.readEnum();
+                  com.google.transit.realtime.GtfsRealtime.VehiclePosition.OccupancyStatus tmpValue =
+                      com.google.transit.realtime.GtfsRealtime.VehiclePosition.OccupancyStatus.forNumber(tmpRaw);
+                  if (tmpValue == null) {
+                    mergeUnknownVarintField(7, tmpRaw);
+                  } else {
+                    departureOccupancyStatus_ = tmpRaw;
+                    bitField0_ |= 0x00000010;
+                  }
+                  break;
+                } // case 56
                 default: {
                   if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                     done = true; // was an endgroup tag
@@ -7624,13 +7705,87 @@ public final class GtfsRealtime {
           return departureBuilder_;
         }
 
+        private int departureOccupancyStatus_ = 0;
+        /**
+         * <pre>
+         * Expected occupancy after departure from the given stop.
+         * Should be provided only for future stops.
+         * In order to provide departure_occupancy_status without either arrival or
+         * departure StopTimeEvents, ScheduleRelationship should be set to NO_DATA.
+         * NOTE: This field is still experimental, and subject to change. It may be formally adopted in the future.
+         * </pre>
+         *
+         * <code>optional .transit_realtime.VehiclePosition.OccupancyStatus departure_occupancy_status = 7;</code>
+         * @return Whether the departureOccupancyStatus field is set.
+         */
+        @java.lang.Override public boolean hasDepartureOccupancyStatus() {
+          return ((bitField0_ & 0x00000010) != 0);
+        }
+        /**
+         * <pre>
+         * Expected occupancy after departure from the given stop.
+         * Should be provided only for future stops.
+         * In order to provide departure_occupancy_status without either arrival or
+         * departure StopTimeEvents, ScheduleRelationship should be set to NO_DATA.
+         * NOTE: This field is still experimental, and subject to change. It may be formally adopted in the future.
+         * </pre>
+         *
+         * <code>optional .transit_realtime.VehiclePosition.OccupancyStatus departure_occupancy_status = 7;</code>
+         * @return The departureOccupancyStatus.
+         */
+        @java.lang.Override
+        public com.google.transit.realtime.GtfsRealtime.VehiclePosition.OccupancyStatus getDepartureOccupancyStatus() {
+          com.google.transit.realtime.GtfsRealtime.VehiclePosition.OccupancyStatus result = com.google.transit.realtime.GtfsRealtime.VehiclePosition.OccupancyStatus.forNumber(departureOccupancyStatus_);
+          return result == null ? com.google.transit.realtime.GtfsRealtime.VehiclePosition.OccupancyStatus.EMPTY : result;
+        }
+        /**
+         * <pre>
+         * Expected occupancy after departure from the given stop.
+         * Should be provided only for future stops.
+         * In order to provide departure_occupancy_status without either arrival or
+         * departure StopTimeEvents, ScheduleRelationship should be set to NO_DATA.
+         * NOTE: This field is still experimental, and subject to change. It may be formally adopted in the future.
+         * </pre>
+         *
+         * <code>optional .transit_realtime.VehiclePosition.OccupancyStatus departure_occupancy_status = 7;</code>
+         * @param value The departureOccupancyStatus to set.
+         * @return This builder for chaining.
+         */
+        public Builder setDepartureOccupancyStatus(com.google.transit.realtime.GtfsRealtime.VehiclePosition.OccupancyStatus value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          bitField0_ |= 0x00000010;
+          departureOccupancyStatus_ = value.getNumber();
+          onChanged();
+          return this;
+        }
+        /**
+         * <pre>
+         * Expected occupancy after departure from the given stop.
+         * Should be provided only for future stops.
+         * In order to provide departure_occupancy_status without either arrival or
+         * departure StopTimeEvents, ScheduleRelationship should be set to NO_DATA.
+         * NOTE: This field is still experimental, and subject to change. It may be formally adopted in the future.
+         * </pre>
+         *
+         * <code>optional .transit_realtime.VehiclePosition.OccupancyStatus departure_occupancy_status = 7;</code>
+         * @return This builder for chaining.
+         */
+        public Builder clearDepartureOccupancyStatus() {
+          bitField0_ = (bitField0_ & ~0x00000010);
+          departureOccupancyStatus_ = 0;
+          onChanged();
+          return this;
+        }
+
         private int scheduleRelationship_ = 0;
         /**
          * <code>optional .transit_realtime.TripUpdate.StopTimeUpdate.ScheduleRelationship schedule_relationship = 5 [default = SCHEDULED];</code>
          * @return Whether the scheduleRelationship field is set.
          */
         @java.lang.Override public boolean hasScheduleRelationship() {
-          return ((bitField0_ & 0x00000010) != 0);
+          return ((bitField0_ & 0x00000020) != 0);
         }
         /**
          * <code>optional .transit_realtime.TripUpdate.StopTimeUpdate.ScheduleRelationship schedule_relationship = 5 [default = SCHEDULED];</code>
@@ -7650,7 +7805,7 @@ public final class GtfsRealtime {
           if (value == null) {
             throw new NullPointerException();
           }
-          bitField0_ |= 0x00000010;
+          bitField0_ |= 0x00000020;
           scheduleRelationship_ = value.getNumber();
           onChanged();
           return this;
@@ -7660,7 +7815,7 @@ public final class GtfsRealtime {
          * @return This builder for chaining.
          */
         public Builder clearScheduleRelationship() {
-          bitField0_ = (bitField0_ & ~0x00000010);
+          bitField0_ = (bitField0_ & ~0x00000020);
           scheduleRelationship_ = 0;
           onChanged();
           return this;
@@ -7679,7 +7834,7 @@ public final class GtfsRealtime {
          * @return Whether the stopTimeProperties field is set.
          */
         public boolean hasStopTimeProperties() {
-          return ((bitField0_ & 0x00000020) != 0);
+          return ((bitField0_ & 0x00000040) != 0);
         }
         /**
          * <pre>
@@ -7714,7 +7869,7 @@ public final class GtfsRealtime {
           } else {
             stopTimePropertiesBuilder_.setMessage(value);
           }
-          bitField0_ |= 0x00000020;
+          bitField0_ |= 0x00000040;
           onChanged();
           return this;
         }
@@ -7733,7 +7888,7 @@ public final class GtfsRealtime {
           } else {
             stopTimePropertiesBuilder_.setMessage(builderForValue.build());
           }
-          bitField0_ |= 0x00000020;
+          bitField0_ |= 0x00000040;
           onChanged();
           return this;
         }
@@ -7747,7 +7902,7 @@ public final class GtfsRealtime {
          */
         public Builder mergeStopTimeProperties(com.google.transit.realtime.GtfsRealtime.TripUpdate.StopTimeUpdate.StopTimeProperties value) {
           if (stopTimePropertiesBuilder_ == null) {
-            if (((bitField0_ & 0x00000020) != 0) &&
+            if (((bitField0_ & 0x00000040) != 0) &&
               stopTimeProperties_ != null &&
               stopTimeProperties_ != com.google.transit.realtime.GtfsRealtime.TripUpdate.StopTimeUpdate.StopTimeProperties.getDefaultInstance()) {
               getStopTimePropertiesBuilder().mergeFrom(value);
@@ -7757,7 +7912,7 @@ public final class GtfsRealtime {
           } else {
             stopTimePropertiesBuilder_.mergeFrom(value);
           }
-          bitField0_ |= 0x00000020;
+          bitField0_ |= 0x00000040;
           onChanged();
           return this;
         }
@@ -7770,7 +7925,7 @@ public final class GtfsRealtime {
          * <code>optional .transit_realtime.TripUpdate.StopTimeUpdate.StopTimeProperties stop_time_properties = 6;</code>
          */
         public Builder clearStopTimeProperties() {
-          bitField0_ = (bitField0_ & ~0x00000020);
+          bitField0_ = (bitField0_ & ~0x00000040);
           stopTimeProperties_ = null;
           if (stopTimePropertiesBuilder_ != null) {
             stopTimePropertiesBuilder_.dispose();
@@ -7788,7 +7943,7 @@ public final class GtfsRealtime {
          * <code>optional .transit_realtime.TripUpdate.StopTimeUpdate.StopTimeProperties stop_time_properties = 6;</code>
          */
         public com.google.transit.realtime.GtfsRealtime.TripUpdate.StopTimeUpdate.StopTimeProperties.Builder getStopTimePropertiesBuilder() {
-          bitField0_ |= 0x00000020;
+          bitField0_ |= 0x00000040;
           onChanged();
           return getStopTimePropertiesFieldBuilder().getBuilder();
         }
@@ -29260,7 +29415,7 @@ public final class GtfsRealtime {
       "ip_update\030\003 \001(\0132\034.transit_realtime.TripU" +
       "pdate\0222\n\007vehicle\030\004 \001(\0132!.transit_realtim" +
       "e.VehiclePosition\022&\n\005alert\030\005 \001(\0132\027.trans" +
-      "it_realtime.Alert*\006\010\350\007\020\320\017*\006\010\250F\020\220N\"\202\010\n\nTr" +
+      "it_realtime.Alert*\006\010\350\007\020\320\017*\006\010\250F\020\220N\"\331\010\n\nTr" +
       "ipUpdate\022.\n\004trip\030\001 \002(\0132 .transit_realtim" +
       "e.TripDescriptor\0224\n\007vehicle\030\003 \001(\0132#.tran" +
       "sit_realtime.VehicleDescriptor\022E\n\020stop_t" +
@@ -29270,108 +29425,110 @@ public final class GtfsRealtime {
       "2+.transit_realtime.TripUpdate.TripPrope" +
       "rties\032Q\n\rStopTimeEvent\022\r\n\005delay\030\001 \001(\005\022\014\n" +
       "\004time\030\002 \001(\003\022\023\n\013uncertainty\030\003 \001(\005*\006\010\350\007\020\320\017" +
-      "*\006\010\250F\020\220N\032\240\004\n\016StopTimeUpdate\022\025\n\rstop_sequ" +
+      "*\006\010\250F\020\220N\032\367\004\n\016StopTimeUpdate\022\025\n\rstop_sequ" +
       "ence\030\001 \001(\r\022\017\n\007stop_id\030\004 \001(\t\022;\n\007arrival\030\002" +
       " \001(\0132*.transit_realtime.TripUpdate.StopT" +
       "imeEvent\022=\n\tdeparture\030\003 \001(\0132*.transit_re" +
-      "altime.TripUpdate.StopTimeEvent\022j\n\025sched" +
-      "ule_relationship\030\005 \001(\0162@.transit_realtim" +
-      "e.TripUpdate.StopTimeUpdate.ScheduleRela" +
-      "tionship:\tSCHEDULED\022\\\n\024stop_time_propert" +
-      "ies\030\006 \001(\0132>.transit_realtime.TripUpdate." +
-      "StopTimeUpdate.StopTimeProperties\032>\n\022Sto" +
-      "pTimeProperties\022\030\n\020assigned_stop_id\030\001 \001(" +
-      "\t*\006\010\350\007\020\320\017*\006\010\250F\020\220N\"P\n\024ScheduleRelationshi" +
-      "p\022\r\n\tSCHEDULED\020\000\022\013\n\007SKIPPED\020\001\022\013\n\007NO_DATA" +
-      "\020\002\022\017\n\013UNSCHEDULED\020\003*\006\010\350\007\020\320\017*\006\010\250F\020\220N\032Y\n\016T" +
-      "ripProperties\022\017\n\007trip_id\030\001 \001(\t\022\022\n\nstart_" +
-      "date\030\002 \001(\t\022\022\n\nstart_time\030\003 \001(\t*\006\010\350\007\020\320\017*\006" +
-      "\010\250F\020\220N*\006\010\350\007\020\320\017*\006\010\250F\020\220N\"\337\t\n\017VehiclePositi" +
-      "on\022.\n\004trip\030\001 \001(\0132 .transit_realtime.Trip" +
-      "Descriptor\0224\n\007vehicle\030\010 \001(\0132#.transit_re" +
-      "altime.VehicleDescriptor\022,\n\010position\030\002 \001" +
-      "(\0132\032.transit_realtime.Position\022\035\n\025curren" +
-      "t_stop_sequence\030\003 \001(\r\022\017\n\007stop_id\030\007 \001(\t\022Z" +
-      "\n\016current_status\030\004 \001(\01623.transit_realtim" +
-      "e.VehiclePosition.VehicleStopStatus:\rIN_" +
-      "TRANSIT_TO\022\021\n\ttimestamp\030\005 \001(\004\022K\n\020congest" +
-      "ion_level\030\006 \001(\01621.transit_realtime.Vehic" +
-      "lePosition.CongestionLevel\022K\n\020occupancy_" +
-      "status\030\t \001(\01621.transit_realtime.VehicleP" +
-      "osition.OccupancyStatus\022\034\n\024occupancy_per" +
-      "centage\030\n \001(\r\022Q\n\026multi_carriage_details\030" +
-      "\013 \003(\01321.transit_realtime.VehiclePosition" +
-      ".CarriageDetails\032\331\001\n\017CarriageDetails\022\n\n\002" +
-      "id\030\001 \001(\t\022\r\n\005label\030\002 \001(\t\022^\n\020occupancy_sta" +
-      "tus\030\003 \001(\01621.transit_realtime.VehiclePosi" +
-      "tion.OccupancyStatus:\021NO_DATA_AVAILABLE\022" +
-      " \n\024occupancy_percentage\030\004 \001(\005:\002-1\022\031\n\021car" +
-      "riage_sequence\030\005 \001(\r*\006\010\350\007\020\320\017*\006\010\250F\020\220N\"G\n\021" +
-      "VehicleStopStatus\022\017\n\013INCOMING_AT\020\000\022\016\n\nST" +
-      "OPPED_AT\020\001\022\021\n\rIN_TRANSIT_TO\020\002\"}\n\017Congest" +
-      "ionLevel\022\034\n\030UNKNOWN_CONGESTION_LEVEL\020\000\022\024" +
-      "\n\020RUNNING_SMOOTHLY\020\001\022\017\n\013STOP_AND_GO\020\002\022\016\n" +
-      "\nCONGESTION\020\003\022\025\n\021SEVERE_CONGESTION\020\004\"\331\001\n" +
-      "\017OccupancyStatus\022\t\n\005EMPTY\020\000\022\030\n\024MANY_SEAT" +
-      "S_AVAILABLE\020\001\022\027\n\023FEW_SEATS_AVAILABLE\020\002\022\026" +
-      "\n\022STANDING_ROOM_ONLY\020\003\022\036\n\032CRUSHED_STANDI" +
-      "NG_ROOM_ONLY\020\004\022\010\n\004FULL\020\005\022\034\n\030NOT_ACCEPTIN" +
-      "G_PASSENGERS\020\006\022\025\n\021NO_DATA_AVAILABLE\020\007\022\021\n" +
-      "\rNOT_BOARDABLE\020\010*\006\010\350\007\020\320\017*\006\010\250F\020\220N\"\200\t\n\005Ale" +
-      "rt\0222\n\ractive_period\030\001 \003(\0132\033.transit_real" +
-      "time.TimeRange\0229\n\017informed_entity\030\005 \003(\0132" +
-      " .transit_realtime.EntitySelector\022;\n\005cau" +
-      "se\030\006 \001(\0162\035.transit_realtime.Alert.Cause:" +
-      "\rUNKNOWN_CAUSE\022>\n\006effect\030\007 \001(\0162\036.transit" +
-      "_realtime.Alert.Effect:\016UNKNOWN_EFFECT\022/" +
-      "\n\003url\030\010 \001(\0132\".transit_realtime.Translate" +
-      "dString\0227\n\013header_text\030\n \001(\0132\".transit_r" +
-      "ealtime.TranslatedString\022<\n\020description_" +
-      "text\030\013 \001(\0132\".transit_realtime.Translated" +
-      "String\022;\n\017tts_header_text\030\014 \001(\0132\".transi" +
-      "t_realtime.TranslatedString\022@\n\024tts_descr" +
-      "iption_text\030\r \001(\0132\".transit_realtime.Tra" +
-      "nslatedString\022O\n\016severity_level\030\016 \001(\0162%." +
-      "transit_realtime.Alert.SeverityLevel:\020UN" +
-      "KNOWN_SEVERITY\"\330\001\n\005Cause\022\021\n\rUNKNOWN_CAUS" +
-      "E\020\001\022\017\n\013OTHER_CAUSE\020\002\022\025\n\021TECHNICAL_PROBLE" +
-      "M\020\003\022\n\n\006STRIKE\020\004\022\021\n\rDEMONSTRATION\020\005\022\014\n\010AC" +
-      "CIDENT\020\006\022\013\n\007HOLIDAY\020\007\022\013\n\007WEATHER\020\010\022\017\n\013MA" +
-      "INTENANCE\020\t\022\020\n\014CONSTRUCTION\020\n\022\023\n\017POLICE_" +
-      "ACTIVITY\020\013\022\025\n\021MEDICAL_EMERGENCY\020\014\"\335\001\n\006Ef" +
-      "fect\022\016\n\nNO_SERVICE\020\001\022\023\n\017REDUCED_SERVICE\020" +
-      "\002\022\026\n\022SIGNIFICANT_DELAYS\020\003\022\n\n\006DETOUR\020\004\022\026\n" +
-      "\022ADDITIONAL_SERVICE\020\005\022\024\n\020MODIFIED_SERVIC" +
-      "E\020\006\022\020\n\014OTHER_EFFECT\020\007\022\022\n\016UNKNOWN_EFFECT\020" +
-      "\010\022\016\n\nSTOP_MOVED\020\t\022\r\n\tNO_EFFECT\020\n\022\027\n\023ACCE" +
-      "SSIBILITY_ISSUE\020\013\"H\n\rSeverityLevel\022\024\n\020UN" +
-      "KNOWN_SEVERITY\020\001\022\010\n\004INFO\020\002\022\013\n\007WARNING\020\003\022" +
-      "\n\n\006SEVERE\020\004*\006\010\350\007\020\320\017*\006\010\250F\020\220N\"7\n\tTimeRange" +
-      "\022\r\n\005start\030\001 \001(\004\022\013\n\003end\030\002 \001(\004*\006\010\350\007\020\320\017*\006\010\250" +
-      "F\020\220N\"q\n\010Position\022\020\n\010latitude\030\001 \002(\002\022\021\n\tlo" +
-      "ngitude\030\002 \002(\002\022\017\n\007bearing\030\003 \001(\002\022\020\n\010odomet" +
-      "er\030\004 \001(\001\022\r\n\005speed\030\005 \001(\002*\006\010\350\007\020\320\017*\006\010\250F\020\220N\"" +
-      "\315\002\n\016TripDescriptor\022\017\n\007trip_id\030\001 \001(\t\022\020\n\010r" +
-      "oute_id\030\005 \001(\t\022\024\n\014direction_id\030\006 \001(\r\022\022\n\ns" +
-      "tart_time\030\002 \001(\t\022\022\n\nstart_date\030\003 \001(\t\022T\n\025s" +
-      "chedule_relationship\030\004 \001(\01625.transit_rea" +
-      "ltime.TripDescriptor.ScheduleRelationshi" +
-      "p\"t\n\024ScheduleRelationship\022\r\n\tSCHEDULED\020\000" +
-      "\022\t\n\005ADDED\020\001\022\017\n\013UNSCHEDULED\020\002\022\014\n\010CANCELED" +
-      "\020\003\022\023\n\013REPLACEMENT\020\005\032\002\010\001\022\016\n\nDUPLICATED\020\006*" +
-      "\006\010\350\007\020\320\017*\006\010\250F\020\220N\"U\n\021VehicleDescriptor\022\n\n\002" +
-      "id\030\001 \001(\t\022\r\n\005label\030\002 \001(\t\022\025\n\rlicense_plate" +
-      "\030\003 \001(\t*\006\010\350\007\020\320\017*\006\010\250F\020\220N\"\260\001\n\016EntitySelecto" +
-      "r\022\021\n\tagency_id\030\001 \001(\t\022\020\n\010route_id\030\002 \001(\t\022\022" +
-      "\n\nroute_type\030\003 \001(\005\022.\n\004trip\030\004 \001(\0132 .trans" +
-      "it_realtime.TripDescriptor\022\017\n\007stop_id\030\005 " +
-      "\001(\t\022\024\n\014direction_id\030\006 \001(\r*\006\010\350\007\020\320\017*\006\010\250F\020\220" +
-      "N\"\246\001\n\020TranslatedString\022C\n\013translation\030\001 " +
-      "\003(\0132..transit_realtime.TranslatedString." +
-      "Translation\032=\n\013Translation\022\014\n\004text\030\001 \002(\t" +
-      "\022\020\n\010language\030\002 \001(\t*\006\010\350\007\020\320\017*\006\010\250F\020\220N*\006\010\350\007\020" +
-      "\320\017*\006\010\250F\020\220NB\035\n\033com.google.transit.realtim" +
-      "e"
+      "altime.TripUpdate.StopTimeEvent\022U\n\032depar" +
+      "ture_occupancy_status\030\007 \001(\01621.transit_re" +
+      "altime.VehiclePosition.OccupancyStatus\022j" +
+      "\n\025schedule_relationship\030\005 \001(\0162@.transit_" +
+      "realtime.TripUpdate.StopTimeUpdate.Sched" +
+      "uleRelationship:\tSCHEDULED\022\\\n\024stop_time_" +
+      "properties\030\006 \001(\0132>.transit_realtime.Trip" +
+      "Update.StopTimeUpdate.StopTimeProperties" +
+      "\032>\n\022StopTimeProperties\022\030\n\020assigned_stop_" +
+      "id\030\001 \001(\t*\006\010\350\007\020\320\017*\006\010\250F\020\220N\"P\n\024ScheduleRela" +
+      "tionship\022\r\n\tSCHEDULED\020\000\022\013\n\007SKIPPED\020\001\022\013\n\007" +
+      "NO_DATA\020\002\022\017\n\013UNSCHEDULED\020\003*\006\010\350\007\020\320\017*\006\010\250F\020" +
+      "\220N\032Y\n\016TripProperties\022\017\n\007trip_id\030\001 \001(\t\022\022\n" +
+      "\nstart_date\030\002 \001(\t\022\022\n\nstart_time\030\003 \001(\t*\006\010" +
+      "\350\007\020\320\017*\006\010\250F\020\220N*\006\010\350\007\020\320\017*\006\010\250F\020\220N\"\337\t\n\017Vehicl" +
+      "ePosition\022.\n\004trip\030\001 \001(\0132 .transit_realti" +
+      "me.TripDescriptor\0224\n\007vehicle\030\010 \001(\0132#.tra" +
+      "nsit_realtime.VehicleDescriptor\022,\n\010posit" +
+      "ion\030\002 \001(\0132\032.transit_realtime.Position\022\035\n" +
+      "\025current_stop_sequence\030\003 \001(\r\022\017\n\007stop_id\030" +
+      "\007 \001(\t\022Z\n\016current_status\030\004 \001(\01623.transit_" +
+      "realtime.VehiclePosition.VehicleStopStat" +
+      "us:\rIN_TRANSIT_TO\022\021\n\ttimestamp\030\005 \001(\004\022K\n\020" +
+      "congestion_level\030\006 \001(\01621.transit_realtim" +
+      "e.VehiclePosition.CongestionLevel\022K\n\020occ" +
+      "upancy_status\030\t \001(\01621.transit_realtime.V" +
+      "ehiclePosition.OccupancyStatus\022\034\n\024occupa" +
+      "ncy_percentage\030\n \001(\r\022Q\n\026multi_carriage_d" +
+      "etails\030\013 \003(\01321.transit_realtime.VehicleP" +
+      "osition.CarriageDetails\032\331\001\n\017CarriageDeta" +
+      "ils\022\n\n\002id\030\001 \001(\t\022\r\n\005label\030\002 \001(\t\022^\n\020occupa" +
+      "ncy_status\030\003 \001(\01621.transit_realtime.Vehi" +
+      "clePosition.OccupancyStatus:\021NO_DATA_AVA" +
+      "ILABLE\022 \n\024occupancy_percentage\030\004 \001(\005:\002-1" +
+      "\022\031\n\021carriage_sequence\030\005 \001(\r*\006\010\350\007\020\320\017*\006\010\250F" +
+      "\020\220N\"G\n\021VehicleStopStatus\022\017\n\013INCOMING_AT\020" +
+      "\000\022\016\n\nSTOPPED_AT\020\001\022\021\n\rIN_TRANSIT_TO\020\002\"}\n\017" +
+      "CongestionLevel\022\034\n\030UNKNOWN_CONGESTION_LE" +
+      "VEL\020\000\022\024\n\020RUNNING_SMOOTHLY\020\001\022\017\n\013STOP_AND_" +
+      "GO\020\002\022\016\n\nCONGESTION\020\003\022\025\n\021SEVERE_CONGESTIO" +
+      "N\020\004\"\331\001\n\017OccupancyStatus\022\t\n\005EMPTY\020\000\022\030\n\024MA" +
+      "NY_SEATS_AVAILABLE\020\001\022\027\n\023FEW_SEATS_AVAILA" +
+      "BLE\020\002\022\026\n\022STANDING_ROOM_ONLY\020\003\022\036\n\032CRUSHED" +
+      "_STANDING_ROOM_ONLY\020\004\022\010\n\004FULL\020\005\022\034\n\030NOT_A" +
+      "CCEPTING_PASSENGERS\020\006\022\025\n\021NO_DATA_AVAILAB" +
+      "LE\020\007\022\021\n\rNOT_BOARDABLE\020\010*\006\010\350\007\020\320\017*\006\010\250F\020\220N\"" +
+      "\200\t\n\005Alert\0222\n\ractive_period\030\001 \003(\0132\033.trans" +
+      "it_realtime.TimeRange\0229\n\017informed_entity" +
+      "\030\005 \003(\0132 .transit_realtime.EntitySelector" +
+      "\022;\n\005cause\030\006 \001(\0162\035.transit_realtime.Alert" +
+      ".Cause:\rUNKNOWN_CAUSE\022>\n\006effect\030\007 \001(\0162\036." +
+      "transit_realtime.Alert.Effect:\016UNKNOWN_E" +
+      "FFECT\022/\n\003url\030\010 \001(\0132\".transit_realtime.Tr" +
+      "anslatedString\0227\n\013header_text\030\n \001(\0132\".tr" +
+      "ansit_realtime.TranslatedString\022<\n\020descr" +
+      "iption_text\030\013 \001(\0132\".transit_realtime.Tra" +
+      "nslatedString\022;\n\017tts_header_text\030\014 \001(\0132\"" +
+      ".transit_realtime.TranslatedString\022@\n\024tt" +
+      "s_description_text\030\r \001(\0132\".transit_realt" +
+      "ime.TranslatedString\022O\n\016severity_level\030\016" +
+      " \001(\0162%.transit_realtime.Alert.SeverityLe" +
+      "vel:\020UNKNOWN_SEVERITY\"\330\001\n\005Cause\022\021\n\rUNKNO" +
+      "WN_CAUSE\020\001\022\017\n\013OTHER_CAUSE\020\002\022\025\n\021TECHNICAL" +
+      "_PROBLEM\020\003\022\n\n\006STRIKE\020\004\022\021\n\rDEMONSTRATION\020" +
+      "\005\022\014\n\010ACCIDENT\020\006\022\013\n\007HOLIDAY\020\007\022\013\n\007WEATHER\020" +
+      "\010\022\017\n\013MAINTENANCE\020\t\022\020\n\014CONSTRUCTION\020\n\022\023\n\017" +
+      "POLICE_ACTIVITY\020\013\022\025\n\021MEDICAL_EMERGENCY\020\014" +
+      "\"\335\001\n\006Effect\022\016\n\nNO_SERVICE\020\001\022\023\n\017REDUCED_S" +
+      "ERVICE\020\002\022\026\n\022SIGNIFICANT_DELAYS\020\003\022\n\n\006DETO" +
+      "UR\020\004\022\026\n\022ADDITIONAL_SERVICE\020\005\022\024\n\020MODIFIED" +
+      "_SERVICE\020\006\022\020\n\014OTHER_EFFECT\020\007\022\022\n\016UNKNOWN_" +
+      "EFFECT\020\010\022\016\n\nSTOP_MOVED\020\t\022\r\n\tNO_EFFECT\020\n\022" +
+      "\027\n\023ACCESSIBILITY_ISSUE\020\013\"H\n\rSeverityLeve" +
+      "l\022\024\n\020UNKNOWN_SEVERITY\020\001\022\010\n\004INFO\020\002\022\013\n\007WAR" +
+      "NING\020\003\022\n\n\006SEVERE\020\004*\006\010\350\007\020\320\017*\006\010\250F\020\220N\"7\n\tTi" +
+      "meRange\022\r\n\005start\030\001 \001(\004\022\013\n\003end\030\002 \001(\004*\006\010\350\007" +
+      "\020\320\017*\006\010\250F\020\220N\"q\n\010Position\022\020\n\010latitude\030\001 \002(" +
+      "\002\022\021\n\tlongitude\030\002 \002(\002\022\017\n\007bearing\030\003 \001(\002\022\020\n" +
+      "\010odometer\030\004 \001(\001\022\r\n\005speed\030\005 \001(\002*\006\010\350\007\020\320\017*\006" +
+      "\010\250F\020\220N\"\315\002\n\016TripDescriptor\022\017\n\007trip_id\030\001 \001" +
+      "(\t\022\020\n\010route_id\030\005 \001(\t\022\024\n\014direction_id\030\006 \001" +
+      "(\r\022\022\n\nstart_time\030\002 \001(\t\022\022\n\nstart_date\030\003 \001" +
+      "(\t\022T\n\025schedule_relationship\030\004 \001(\01625.tran" +
+      "sit_realtime.TripDescriptor.ScheduleRela" +
+      "tionship\"t\n\024ScheduleRelationship\022\r\n\tSCHE" +
+      "DULED\020\000\022\t\n\005ADDED\020\001\022\017\n\013UNSCHEDULED\020\002\022\014\n\010C" +
+      "ANCELED\020\003\022\023\n\013REPLACEMENT\020\005\032\002\010\001\022\016\n\nDUPLIC" +
+      "ATED\020\006*\006\010\350\007\020\320\017*\006\010\250F\020\220N\"U\n\021VehicleDescrip" +
+      "tor\022\n\n\002id\030\001 \001(\t\022\r\n\005label\030\002 \001(\t\022\025\n\rlicens" +
+      "e_plate\030\003 \001(\t*\006\010\350\007\020\320\017*\006\010\250F\020\220N\"\260\001\n\016Entity" +
+      "Selector\022\021\n\tagency_id\030\001 \001(\t\022\020\n\010route_id\030" +
+      "\002 \001(\t\022\022\n\nroute_type\030\003 \001(\005\022.\n\004trip\030\004 \001(\0132" +
+      " .transit_realtime.TripDescriptor\022\017\n\007sto" +
+      "p_id\030\005 \001(\t\022\024\n\014direction_id\030\006 \001(\r*\006\010\350\007\020\320\017" +
+      "*\006\010\250F\020\220N\"\246\001\n\020TranslatedString\022C\n\013transla" +
+      "tion\030\001 \003(\0132..transit_realtime.Translated" +
+      "String.Translation\032=\n\013Translation\022\014\n\004tex" +
+      "t\030\001 \002(\t\022\020\n\010language\030\002 \001(\t*\006\010\350\007\020\320\017*\006\010\250F\020\220" +
+      "N*\006\010\350\007\020\320\017*\006\010\250F\020\220NB\035\n\033com.google.transit." +
+      "realtime"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -29412,7 +29569,7 @@ public final class GtfsRealtime {
     internal_static_transit_realtime_TripUpdate_StopTimeUpdate_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_transit_realtime_TripUpdate_StopTimeUpdate_descriptor,
-        new java.lang.String[] { "StopSequence", "StopId", "Arrival", "Departure", "ScheduleRelationship", "StopTimeProperties", });
+        new java.lang.String[] { "StopSequence", "StopId", "Arrival", "Departure", "DepartureOccupancyStatus", "ScheduleRelationship", "StopTimeProperties", });
     internal_static_transit_realtime_TripUpdate_StopTimeUpdate_StopTimeProperties_descriptor =
       internal_static_transit_realtime_TripUpdate_StopTimeUpdate_descriptor.getNestedTypes().get(0);
     internal_static_transit_realtime_TripUpdate_StopTimeUpdate_StopTimeProperties_fieldAccessorTable = new
