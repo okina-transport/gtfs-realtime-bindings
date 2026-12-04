@@ -113,8 +113,8 @@ public class GtfsRealtimeTest {
     final byte[] bytes = feedMessageBuilder.build().toByteArray();
     final FeedMessage messageFromBytes = FeedMessage.parseFrom(bytes);
     assertFalse(messageFromBytes.getEntity(0).getVehicle().hasOccupancyStatus());
-    // Previous to setting explicit defaults in the .proto, if you ignore hasOccupancyStatus() and get it it will be EMPTY
-    assertEquals(GtfsRealtime.VehiclePosition.OccupancyStatus.EMPTY, messageFromBytes.getEntity(0).getVehicle().getOccupancyStatus());
+    // With the explicit default in the .proto, if you ignore hasOccupancyStatus() and get it it will be NO_DATA_AVAILABLE
+    assertEquals(GtfsRealtime.VehiclePosition.OccupancyStatus.NO_DATA_AVAILABLE, messageFromBytes.getEntity(0).getVehicle().getOccupancyStatus());
 
     // Write and read vehicle positions to/from file
     final OutputStream out = new BufferedOutputStream(new FileOutputStream(new File(FILE_NAME)));
@@ -123,8 +123,8 @@ public class GtfsRealtimeTest {
     final FileInputStream fis = new FileInputStream(FILE_NAME);
     final FeedMessage messageFromFile = FeedMessage.parseFrom(fis);
     assertFalse(messageFromBytes.getEntity(0).getVehicle().hasOccupancyStatus());
-    // Previous to setting explicit defaults in the .proto, if you ignore hasOccupancyStatus() and get it it will be EMPTY
-    assertEquals(GtfsRealtime.VehiclePosition.OccupancyStatus.EMPTY, messageFromFile.getEntity(0).getVehicle().getOccupancyStatus());
+    // With the explicit default in the .proto, if you ignore hasOccupancyStatus() and get it it will be NO_DATA_AVAILABLE
+    assertEquals(GtfsRealtime.VehiclePosition.OccupancyStatus.NO_DATA_AVAILABLE, messageFromFile.getEntity(0).getVehicle().getOccupancyStatus());
 
     clearAndInitRequiredFeedFields();
   }
@@ -205,6 +205,27 @@ public class GtfsRealtimeTest {
 
     feedEntityBuilder.setId(ENTITY_ID);
     feedMessageBuilder.addEntity(feedEntityBuilder);
+  }
+
+  @Test
+  public void testWriteAndReadDepartureOccupancyStatus() throws IOException {
+    GtfsRealtime.TripUpdate tripUpdate = GtfsRealtime.TripUpdate.newBuilder()
+        .setTrip(GtfsRealtime.TripDescriptor.newBuilder().setTripId("trip"))
+        .addStopTimeUpdate(GtfsRealtime.TripUpdate.StopTimeUpdate.newBuilder()
+            .setStopId("with-occupancy")
+            .setDepartureOccupancyStatus(GtfsRealtime.VehiclePosition.OccupancyStatus.FEW_SEATS_AVAILABLE))
+        .addStopTimeUpdate(GtfsRealtime.TripUpdate.StopTimeUpdate.newBuilder()
+            .setStopId("without-occupancy"))
+        .build();
+
+    // Write and read the trip update to/from byte array
+    final GtfsRealtime.TripUpdate parsed = GtfsRealtime.TripUpdate.parseFrom(tripUpdate.toByteArray());
+
+    assertTrue(parsed.getStopTimeUpdate(0).hasDepartureOccupancyStatus());
+    assertEquals(GtfsRealtime.VehiclePosition.OccupancyStatus.FEW_SEATS_AVAILABLE, parsed.getStopTimeUpdate(0).getDepartureOccupancyStatus());
+    assertFalse(parsed.getStopTimeUpdate(1).hasDepartureOccupancyStatus());
+    // With the explicit default in the .proto, an absent departure_occupancy_status is NO_DATA_AVAILABLE, not EMPTY
+    assertEquals(GtfsRealtime.VehiclePosition.OccupancyStatus.NO_DATA_AVAILABLE, parsed.getStopTimeUpdate(1).getDepartureOccupancyStatus());
   }
 
   @Test

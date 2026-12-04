@@ -210,6 +210,14 @@ message TripUpdate {
     optional StopTimeEvent arrival = 2;
     optional StopTimeEvent departure = 3;
 
+    // Expected occupancy after departure from the given stop.
+    // Should be provided only for future stops.
+    // In order to provide departure_occupancy_status without either arrival or
+    // departure StopTimeEvents, ScheduleRelationship should be set to NO_DATA.
+    // NOTE: This field is still experimental, and subject to change. It may be formally adopted in the future.
+    // Mobi-iti: explicit default so that an absent field is not read as EMPTY.
+    optional VehiclePosition.OccupancyStatus departure_occupancy_status = 7 [default = NO_DATA_AVAILABLE];
+
     // The relation between this StopTime and the static schedule.
     enum ScheduleRelationship {
       // The vehicle is proceeding in accordance with its static schedule of
@@ -468,7 +476,8 @@ message VehiclePosition {
   }
   // If multi_carriage_status is populated with per-carriage OccupancyStatus,
   // then this field should describe the entire vehicle with all carriages accepting passengers considered.
-  optional OccupancyStatus occupancy_status = 9;
+  // Mobi-iti: explicit default so that an absent field is not read as EMPTY.
+  optional OccupancyStatus occupancy_status = 9 [default = NO_DATA_AVAILABLE];
 
   // A percentage value representing the degree of passenger occupancy of the vehicle.
   // The values are represented as an integer without decimals. 0 means 0% and 100 means 100%.
